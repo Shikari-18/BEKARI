@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BEKARI Airlines - Fly Beyond</title>
+    <link rel="icon" href="/images/e789e6ec-b9b2-4c95-8d87-22b194b1267b.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">
+        <img
+          src="/images/e789e6ec-b9b2-4c95-8d87-22b194b1267b.png"
+          alt="BEKARI Airlines Logo"
+        />
+      </div>
+
+      <!-- Hamburger Menu -->
+      <div class="menu-toggle" id="menu-toggle">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav id="nav-menu">
+        <ul>
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="book.html">Book Flight</a></li>
+          <li><a href="destination.html">Destinations</a></li>
+
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero fade-in">
+      <video autoplay muted loop playsinline class="hero-video">
+        <source src="airplane.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-content slide-up">
+        <h1>Welcome to <span>BEKARI Airlines</span></h1>
+        <p>Luxury. Safety. Innovation — Experience the future of air travel.</p>
+        <a href="book.html" class="cta-btn">Book Your Journey</a>
+      </div>
+    </section>
+
+    <!-- Destinations -->
+    <section class="destinations fade-in">
+      <h2>Popular Destinations</h2>
+      <div class="dest-grid">
+        <div class="dest-card" style="background-image: url(/images/paris.jpg)">
+          <div class="overlay">
+            <h3>Paris</h3>
+            <p>The city of light and love awaits you.</p>
+          </div>
+        </div>
+        <div
+          class="dest-card"
+          style="background-image: url('/images/new-york.jpg')"
+        >
+          <div class="overlay">
+            <h3>New York</h3>
+            <p>Where dreams take flight in the skyline.</p>
+          </div>
+        </div>
+        <div
+          class="dest-card"
+          style="background-image: url('/images/tokyo.jpg')"
+        >
+          <div class="overlay">
+            <h3>Tokyo</h3>
+            <p>Experience the blend of tradition and technology.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <!-- Experience Section -->
+    <section class="experience slide-up">
+      <div class="exp-container">
+        <div class="exp-image">
+          <img src="/images/cabin.webp" alt="Luxury Cabin" />
+        </div>
+        <div class="exp-content">
+          <h2>Redefining Your Travel Experience</h2>
+          <p>
+            Every BEKARI flight offers a blend of technology and luxury. From
+            fine dining above the clouds to intelligent comfort seating, every
+            moment of your journey is designed to be extraordinary.
+          </p>
+          <a href="about.html" class="cta-btn">Discover More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-about">
+          <h3>BEKARI Airlines</h3>
+          <p>Fly beyond limits — your comfort, our mission.</p>
+        </div>
+        <div class="footer-links">
+          <a href="/index.html">Home</a>
+          <a href="book.html">Book</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <p class="copyright">© 2025 BEKARI Airlines. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Toggle Menu for Mobile
+      const toggle = document.getElementById("menu-toggle");
+      const navMenu = document.getElementById("nav-menu");
+
+      toggle.addEventListener("click", () => {
+        toggle.classList.toggle("active");
+        navMenu.classList.toggle("active");
+      });
+
+      // Fade animations on scroll
+      const faders = document.querySelectorAll(".fade-in, .slide-up");
+
+      const appearOptions = {
+        threshold: 0.2,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const appearOnScroll = new IntersectionObserver(function (
+        entries,
+        observer
+      ) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("appear");
+          observer.unobserve(entry.target);
+        });
+      },
+      appearOptions);
+
+      faders.forEach((fader) => {
+        appearOnScroll.observe(fader);
+      });
+    </script>
+  </body>
+</html>

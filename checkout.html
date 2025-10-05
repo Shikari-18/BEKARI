@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BEKARI Airlines - Secure Checkout</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="checkout.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="logo">
+        <img
+          src="https://placehold.co/120x40/0b0b0d/ff6600?text=BEKARI"
+          alt="Bekari Airlines Logo"
+        />
+      </div>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="book.html">Book Flight</a></li>
+          <li><a href="destination.html">Destinations</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Payment Success Modal -->
+    <div id="paymentModal" class="payment-modal">
+      <div class="modal-content">
+        <div class="success-icon">✓</div>
+        <h2 class="modal-title">Payment Successful!</h2>
+        <p class="debit-message">Amount Debited from Your Account</p>
+        <div class="amount-debited" id="modalAmount">$858.00</div>
+
+        <div class="transaction-details">
+          <div class="transaction-row">
+            <span class="transaction-label">Transaction ID:</span>
+            <span class="transaction-value" id="transactionId"
+              >TXN123456789</span
+            >
+          </div>
+          <div class="transaction-row">
+            <span class="transaction-label">Date & Time:</span>
+            <span class="transaction-value" id="transactionDate"
+              >Oct 5, 2025 14:32</span
+            >
+          </div>
+          <div class="transaction-row">
+            <span class="transaction-label">Flight:</span>
+            <span class="transaction-value">BA186 - Tokyo to New York</span>
+          </div>
+          <div class="transaction-row">
+            <span class="transaction-label">Payment Method:</span>
+            <span class="transaction-value" id="paymentMethod"
+              >Card ending ****1234</span
+            >
+          </div>
+        </div>
+
+        <div class="modal-buttons">
+          <button class="modal-btn btn-download" onclick="downloadReceipt()">
+            Download Receipt
+          </button>
+          <button class="modal-btn btn-continue" onclick="completeBooking()">
+            Continue to Booking
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="checkout-section">
+      <div class="checkout-container">
+        <a href="book.html" class="back-button">
+          <i class="fas fa-arrow-left"></i> Go Back to Booking
+        </a>
+
+        <h1 class="checkout-title">Secure Flight Checkout</h1>
+        <p class="checkout-subtitle">
+          Review your flight and complete your booking.
+        </p>
+
+        <div class="checkout-grid">
+          <!-- Left Column: Details -->
+          <div class="details-column">
+            <!-- Passenger Details Card -->
+            <div class="form-card">
+              <h2>1. Passenger Details</h2>
+
+              <div id="passenger1Details">
+                <p class="passenger-header">Passenger 1</p>
+                <div class="input-grid grid-2">
+                  <div class="form-group">
+                    <label for="p1-first-name">First Name</label>
+                    <input type="text" id="p1-first-name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="p1-last-name">Last Name</label>
+                    <input type="text" id="p1-last-name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="p1-dob">Date of Birth</label>
+                    <input type="text" id="p1-dob" placeholder="DD/MM/YYYY" />
+                  </div>
+                </div>
+                <div class="input-grid grid-1">
+                  <div class="form-group">
+                    <label for="p1-email">Email (for contact)</label>
+                    <input type="email" id="p1-email" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Information Card -->
+            <div class="form-card">
+              <h2>2. Payment Information</h2>
+
+              <div class="input-grid grid-1">
+                <div class="form-group">
+                  <label for="card-number">Card Number</label>
+                  <input
+                    type="text"
+                    id="card-number"
+                    placeholder="XXXX XXXX XXXX 1234"
+                    maxlength="19"
+                  />
+                </div>
+              </div>
+              <div class="input-grid grid-2">
+                <div class="form-group">
+                  <label for="card-expiry">Expiry Date (MM/YY)</label>
+                  <input
+                    type="text"
+                    id="card-expiry"
+                    placeholder="MM/YY"
+                    maxlength="5"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="card-cvv">CVV</label>
+                  <input
+                    type="text"
+                    id="card-cvv"
+                    placeholder="XXX"
+                    maxlength="3"
+                  />
+                </div>
+              </div>
+
+              <button id="confirmPayBtn" class="cta-btn final-book-btn">
+                Confirm & Pay
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Summary -->
+          <div class="summary-column">
+            <div class="checkout-summary">
+              <h2>Flight Summary</h2>
+              <div id="flight-summary-details">
+                <div class="summary-item">
+                  <span class="label">Route:</span>
+                  <span class="value">Tokyo &rarr; New York</span>
+                </div>
+                <div class="summary-item">
+                  <span class="label">Departure:</span>
+                  <span class="value">Oct 4, 2025 at 10:30 AM</span>
+                </div>
+                <div class="summary-item">
+                  <span class="label">Flight #:</span>
+                  <span class="value">BA186</span>
+                </div>
+                <div class="summary-item">
+                  <span class="label">Class:</span>
+                  <span class="value">Economy</span>
+                </div>
+                <div class="summary-item">
+                  <span class="label">Passengers:</span>
+                  <span class="value">1 Adults</span>
+                </div>
+              </div>
+
+              <div class="price-breakdown">
+                <p>
+                  <span>Base Fare:</span>
+                  <span>$817</span>
+                </p>
+                <p>
+                  <span>Taxes & Fees:</span>
+                  <span>$41</span>
+                </p>
+              </div>
+
+              <div class="total-price">
+                <span>Total Price:</span>
+                <span id="totalPrice">$858</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>BEKARI Airlines</p>
+      <p>Fly beyond limits — your comfort, our mission.</p>
+      <p>
+        <a href="index.html">Home</a>
+        <a href="book.html">Book</a>
+        <a href="#contact">Contact</a>
+      </p>
+      <p class="copyright">&copy; 2025 BEKARI Airlines. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      // Generate transaction ID
+      function generateTransactionId() {
+        return "TXN" + Date.now() + Math.floor(Math.random() * 1000);
+      }
+
+      // Get current date and time
+      function getCurrentDateTime() {
+        const now = new Date();
+        return (
+          now.toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          }) +
+          " " +
+          now.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+          })
+        );
+      }
+
+      // Format card number for display
+      function formatCardNumber(cardNumber) {
+        const lastFour = cardNumber.slice(-4);
+        return `****${lastFour}`;
+      }
+
+      // Show payment modal
+      function showPaymentModal() {
+        const modal = $("paymentModal");
+        const totalPrice = $("totalPrice").textContent;
+        const cardNumber = $("card-number").value;
+
+        // Update modal with payment details
+        $("modalAmount").textContent = totalPrice;
+        $("transactionId").textContent = generateTransactionId();
+        $("transactionDate").textContent = getCurrentDateTime();
+        $("paymentMethod").textContent = `Card ending ${formatCardNumber(
+          cardNumber
+        )}`;
+
+        modal.classList.add("active");
+      }
+
+      // Download receipt
+      function downloadReceipt() {
+        alert("Receipt will be sent to your email and downloaded shortly.");
+        // In a real application, this would trigger a PDF download
+      }
+
+      // Complete booking
+      // Complete booking
+      function completeBooking() {
+        window.location.href = "book.html";
+      }
+      // Confirm payment button
+      $("confirmPayBtn").addEventListener("click", function () {
+        const firstName = $("p1-first-name").value;
+        const lastName = $("p1-last-name").value;
+        const email = $("p1-email").value;
+        const cardNumber = $("card-number").value;
+        const cvv = $("card-cvv").value;
+
+        // Basic validation
+        if (!firstName || !lastName || !email || !cardNumber || !cvv) {
+          alert("Please fill in all required fields.");
+          return;
+        }
+
+        // Simulate payment processing
+        this.textContent = "Processing...";
+        this.disabled = true;
+
+        setTimeout(() => {
+          showPaymentModal();
+          this.textContent = "Confirm & Pay";
+          this.disabled = false;
+        }, 2000);
+      });
+
+      // Card number formatting
+      $("card-number").addEventListener("input", function (e) {
+        let value = e.target.value.replace(/\s/g, "");
+        let formattedValue = value.match(/.{1,4}/g)?.join(" ") || value;
+        e.target.value = formattedValue;
+      });
+
+      // Expiry date formatting
+      $("card-expiry").addEventListener("input", function (e) {
+        let value = e.target.value.replace(/\D/g, "");
+        if (value.length >= 2) {
+          value = value.slice(0, 2) + "/" + value.slice(2, 4);
+        }
+        e.target.value = value;
+      });
+
+      // CVV - numbers only
+      $("card-cvv").addEventListener("input", function (e) {
+        e.target.value = e.target.value.replace(/\D/g, "");
+      });
+    </script>
+  </body>
+</html>

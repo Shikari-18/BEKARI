@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BEKARI Airlines - Book Flight</title>
+    <!-- Placeholder image path - ensure this is correct -->
+    <link rel="icon" href="/images/e789e6ec-b9b2-4c95-8d87-22b194b1267b.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="book.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">
+        <img
+          src="/images/e789e6ec-b9b2-4c95-8d87-22b194b1267b.png"
+          alt="BEKARI Airlines Logo"
+        />
+      </div>
+
+      <!-- Hamburger Menu -->
+      <div class="menu-toggle" id="menu-toggle">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav id="nav-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="book.html" class="active">Book Flight</a></li>
+          <li><a href="destination.html">Destinations</a></li>
+
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Booking Form Section -->
+    <section class="booking-section slide-up">
+      <div class="booking-container">
+        <h1 class="booking-title">Find Your Next Journey</h1>
+        <p class="booking-subtitle">
+          Search, compare, and book your luxurious flight experience.
+        </p>
+
+        <!-- Flight Search Form -->
+        <form class="flight-search-form" action="#" method="GET">
+          <!-- Travel Type Toggles -->
+          <div class="travel-type-switch">
+            <label class="radio-label active">
+              <input type="radio" name="trip-type" value="round-trip" checked />
+              Round Trip
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="trip-type" value="one-way" />
+              One Way
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="trip-type" value="multi-city" />
+              Multi-City
+            </label>
+          </div>
+
+          <!-- Input Grid -->
+          <div class="input-grid">
+            <!-- Origin -->
+            <div class="form-group">
+              <label for="origin">Flying From</label>
+              <input
+                type="text"
+                id="origin"
+                placeholder="City or Airport Code"
+                value="Tokyo"
+                required
+              />
+            </div>
+
+            <!-- Destination -->
+            <div class="form-group">
+              <label for="destination">Flying To</label>
+              <input
+                type="text"
+                id="destination"
+                placeholder="City or Airport Code"
+                value="New York"
+                required
+              />
+            </div>
+
+            <!-- Departure Date -->
+            <div class="form-group">
+              <label for="depart-date">Departure Date</label>
+              <input type="date" id="depart-date" required />
+            </div>
+
+            <!-- Return Date -->
+            <div class="form-group" id="return-date-group">
+              <label for="return-date">Return Date</label>
+              <input type="date" id="return-date" required />
+            </div>
+
+            <!-- Passengers -->
+            <div class="form-group">
+              <label for="passengers">Passengers</label>
+              <input type="number" id="passengers" min="1" value="1" required />
+            </div>
+
+            <!-- Class -->
+            <div class="form-group">
+              <label for="travel-class">Travel Class</label>
+              <select id="travel-class" required>
+                <option value="economy">Economy</option>
+                <option value="business">Business Class</option>
+                <option value="first">First Class</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="cta-btn search-btn">
+            Search Flights
+          </button>
+        </form>
+
+        <!-- Flight Search Results Area -->
+        <div id="results-container" class="flight-results-container fade-in">
+          <div class="initial-message">
+            Enter your details and hit 'Search Flights' to check availability.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-about">
+          <h3>BEKARI Airlines</h3>
+          <p>Fly beyond limits — your comfort, our mission.</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="book.html">Book</a>
+
+          <a href="contact.html">Contact</a>
+        </div>
+        <p class="copyright">© 2025 BEKARI Airlines. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Toggle Menu for Mobile (Reused)
+      const toggle = document.getElementById("menu-toggle");
+      const navMenu = document.getElementById("nav-menu");
+
+      toggle.addEventListener("click", () => {
+        toggle.classList.toggle("active");
+        navMenu.classList.toggle("active");
+      });
+
+      // Fade animations on scroll (Reused)
+      const faders = document.querySelectorAll(".fade-in, .slide-up");
+      const appearOptions = {
+        threshold: 0.2,
+        rootMargin: "0px 0px -50px 0px",
+      };
+      const appearOnScroll = new IntersectionObserver(function (
+        entries,
+        observer
+      ) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("appear");
+          observer.unobserve(entry.target);
+        });
+      },
+      appearOptions);
+      faders.forEach((fader) => {
+        appearOnScroll.observe(fader);
+      });
+
+      // ** BOOKING PAGE LOGIC **
+
+      const tripTypeInputs = document.querySelectorAll(
+        '.travel-type-switch input[type="radio"]'
+      );
+      const returnDateGroup = document.getElementById("return-date-group");
+      const radioLabels = document.querySelectorAll(".radio-label");
+      const flightSearchForm = document.querySelector(".flight-search-form");
+      const resultsContainer = document.getElementById("results-container");
+
+      /**
+       * Saves selected flight data to localStorage and redirects to checkout.
+       * @param {HTMLElement} buttonElement - The button that was clicked.
+       */
+      window.handleFlightSelection = function (buttonElement) {
+        const flightData = buttonElement.getAttribute("data-flight");
+
+        if (flightData) {
+          // Save the JSON string to localStorage under a specific key
+          localStorage.setItem("bekariSelectedFlight", flightData);
+
+          // Redirect to the new checkout page
+          window.location.href = "checkout.html";
+        } else {
+          console.error("No flight data found to save.");
+        }
+      };
+
+      // Function to simulate a backend search and return data
+      const simulateFlightSearch = (formData) => {
+        // --- SIMULATED BACKEND LOGIC ---
+        const { origin, destination, departDate, travelClass, passengers } =
+          formData;
+
+        // Simple rule to simulate "Full" status for specific routes/dates
+        const isFull =
+          origin.toLowerCase().includes("tokyo") &&
+          destination.toLowerCase().includes("new york");
+
+        // Determine availability status
+        let status = "Available";
+        let seatsLeft = 5;
+
+        if (isFull) {
+          status = "Occupied";
+          seatsLeft = 0;
+        } else if (parseInt(passengers) > 3) {
+          status = "Limited Seats";
+          seatsLeft = 2;
+        }
+
+        // Generate a random flight number and price for realism
+        const flightNumber = `BA${Math.floor(Math.random() * 900) + 100}`;
+        const basePrice =
+          travelClass === "first"
+            ? 4500
+            : travelClass === "business"
+            ? 2500
+            : 800;
+        const finalPrice =
+          basePrice * parseInt(passengers) + Math.floor(Math.random() * 200);
+
+        // Return simulated data
+        return {
+          flightNumber,
+          status,
+          seatsLeft,
+          price: finalPrice,
+          departureTime: "10:30 AM",
+          arrivalTime: "5:45 PM",
+          travelClass,
+        };
+      };
+
+      // Function to render the results in the container
+      const renderResults = (result, formData) => {
+        let statusClass =
+          result.status === "Available" ? "status-available" : "status-full";
+
+        // Set seat availability text
+        let seatsText =
+          result.status === "Occupied"
+            ? "Fully Booked"
+            : `${result.seatsLeft} Seats Remaining`;
+
+        if (result.status === "Limited Seats") {
+          statusClass = "status-full"; // Use red/danger color for limited seats too
+        }
+
+        // Combine result and form data for localStorage
+        const flightDataToSave = JSON.stringify({
+          ...result,
+          origin: formData.origin,
+          destination: formData.destination,
+          departDate: formData.departDate,
+          passengers: formData.passengers,
+        });
+
+        resultsContainer.innerHTML = `
+          <div class="flight-result-card">
+              <div class="result-details">
+                  <h3>Flight ${
+                    result.flightNumber
+                  } (${result.travelClass.toUpperCase()})</h3>
+                  <p>${result.departureTime} - ${result.arrivalTime}</p>
+                  <p><strong>${result.status}</strong> - ${seatsText}</p>
+              </div>
+              <div class="result-status">
+                  <span class="${statusClass}">$${result.price.toLocaleString()}</span>
+                  <!-- Button now calls the JS handler function -->
+                  <button 
+                      class="cta-btn select-flight-btn" 
+                      data-flight='${flightDataToSave}' 
+                      onclick="handleFlightSelection(this)" 
+                      style="padding: 10px 20px; font-size: 0.9em;" 
+                      ${result.status === "Occupied" ? "disabled" : ""}
+                  >
+                      Select Flight
+                  </button>
+              </div>
+          </div>
+        `;
+      };
+
+      // Handle Form Submission
+      flightSearchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const formData = {
+          origin: document.getElementById("origin").value,
+          destination: document.getElementById("destination").value,
+          departDate: document.getElementById("depart-date").value,
+          returnDate: document.getElementById("return-date").value,
+          passengers: document.getElementById("passengers").value,
+          travelClass: document.getElementById("travel-class").value,
+        };
+
+        // 1. Show Loading State
+        resultsContainer.innerHTML =
+          '<div class="loading-spinner"></div><p style="text-align:center; color: #ccc;">Searching thousands of flights...</p>';
+
+        // 2. Simulate Network Delay (2 seconds)
+        setTimeout(() => {
+          // 3. Get Simulated Result
+          const flightResult = simulateFlightSearch(formData);
+
+          // 4. Render Result
+          renderResults(flightResult, formData);
+        }, 2000); // 2000 milliseconds = 2 second delay
+      });
+
+      // Handle Round Trip / One Way switch
+      tripTypeInputs.forEach((input) => {
+        input.addEventListener("change", (e) => {
+          const isRoundTrip = e.target.value === "round-trip";
+
+          // Toggle visibility of the Return Date field
+          returnDateGroup.style.display = isRoundTrip ? "block" : "none";
+
+          // Update active style on the labels
+          radioLabels.forEach((label) => label.classList.remove("active"));
+          e.target.closest("label").classList.add("active");
+
+          // Update 'required' attribute
+          const returnDateInput = document.getElementById("return-date");
+          returnDateInput.required = isRoundTrip;
+        });
+      });
+
+      // Initialize state
+      document.addEventListener("DOMContentLoaded", () => {
+        // Set departure date to today for convenience
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("depart-date").value = today;
+
+        if (
+          document.querySelector('input[name="trip-type"]:checked').value ===
+          "one-way"
+        ) {
+          returnDateGroup.style.display = "none";
+          document.getElementById("return-date").required = false;
+        }
+      });
+    </script>
+  </body>
+</html>

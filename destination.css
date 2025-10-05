@@ -1,0 +1,291 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #0b0b0d;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(0, 0, 0, 0.85);
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 102, 0, 0.3);
+}
+
+.logo img {
+  width: 140px;
+}
+
+nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: #ff6600;
+}
+
+/* Hamburger Menu */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  z-index: 1200;
+}
+
+.bar {
+  width: 28px;
+  height: 3px;
+  background: #ff6600;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle.active .bar:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+
+.menu-toggle.active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active .bar:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+/* Hero Header for Destinations Page - FIX APPLIED HERE */
+.dest-header {
+  /* INCREASED TOP PADDING to 180px for extra clearance */
+  padding: 180px 60px 80px;
+
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(11, 11, 13, 1)),
+    url("/images/global_map_texture.jpg") center/cover;
+  text-align: center;
+  border-bottom: 2px solid #ff6600;
+}
+
+.dest-header h1 {
+  font-size: 3.5em;
+  color: #ff6600;
+  margin-bottom: 15px;
+}
+
+.dest-header p {
+  font-size: 1.2em;
+  color: #ccc;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Destinations Section (General) */
+.destinations {
+  padding: 100px 60px;
+  text-align: center;
+  background: #101014;
+}
+
+.destinations h2 {
+  color: #ff6600;
+  font-size: 2.5em;
+  margin-bottom: 40px;
+  border-bottom: 2px solid rgba(255, 102, 0, 0.3);
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dest-card {
+  position: relative;
+  height: 250px;
+  border-radius: 15px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.dest-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(255, 102, 0, 0.3);
+}
+
+.dest-card .overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  padding: 20px;
+  text-align: left;
+}
+
+.dest-card .overlay h3 {
+  font-size: 1.5em;
+  margin-bottom: 5px;
+  color: white;
+}
+
+.dest-card .overlay p {
+  color: #ccc;
+  font-size: 0.9em;
+}
+
+/* Category Separator */
+.category-heading {
+  text-align: left;
+  margin: 80px 0 30px 0;
+  font-size: 2em;
+  color: white;
+  padding-left: 20px;
+  border-left: 5px solid #ff6600;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Footer */
+footer {
+  background: #0b0b0d;
+  text-align: center;
+  padding: 50px 20px;
+  color: #bbb;
+}
+
+footer a {
+  color: #ff6600;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Animations */
+.fade-in,
+.slide-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.2s ease;
+}
+
+.appear {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  body {
+    font-size: 15px;
+  }
+
+  .navbar {
+    padding: 15px 25px;
+  }
+
+  .logo img {
+    width: 110px;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: rgba(10, 10, 10, 0.97);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: right 0.3s ease-in-out;
+  }
+
+  nav.active {
+    right: 0;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  nav a {
+    font-size: 1.1em;
+    color: #fff;
+  }
+
+  /* Mobile Dest Header Fix APPLIED HERE */
+  .dest-header {
+    /* Adjusted top padding to 130px to guarantee clearance on mobile */
+    padding: 130px 20px 50px;
+  }
+
+  .dest-header h1 {
+    font-size: 2.5em;
+  }
+
+  .dest-header p {
+    font-size: 1em;
+  }
+
+  .destinations {
+    padding: 60px 20px;
+  }
+
+  .destinations h2 {
+    font-size: 2em;
+  }
+
+  .dest-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .dest-card {
+    height: 220px;
+  }
+
+  .category-heading {
+    font-size: 1.5em;
+    margin: 60px 0 20px 0;
+  }
+
+  footer {
+    padding: 40px 15px;
+  }
+}
